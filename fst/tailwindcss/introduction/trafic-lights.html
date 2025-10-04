@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Traffic Light Sequence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gray-200">
+
+  <!-- Traffic light -->
+  <div class="bg-gray-900 p-4 rounded-2xl flex flex-col items-center gap-4 w-24">
+    <!-- Red light -->
+    <div id="red" class="w-16 h-16 rounded-full bg-gray-700"></div>
+    <!-- Yellow light -->
+    <div id="yellow" class="w-16 h-16 rounded-full bg-gray-700"></div>
+    <!-- Green light -->
+    <div id="green" class="w-16 h-16 rounded-full bg-gray-700"></div>
+  </div>
+
+  <script>
+    const lights = [
+      { id: "red", color: "bg-red-500" },
+      { id: "yellow", color: "bg-yellow-400" },
+      { id: "green", color: "bg-green-500" }
+    ];
+
+    let index = 0;
+
+    function showLight() {
+      lights.forEach((light, i) => {
+        const el = document.getElementById(light.id);
+        el.classList.remove(light.color);
+        el.classList.add("bg-gray-700"); // off
+        if (i === index) {
+          el.classList.remove("bg-gray-700");
+          el.classList.add(light.color); // on
+        }
+      });
+      index = (index + 1) % lights.length;
+    }
+
+    // run every second
+    showLight();
+    setInterval(showLight, 1000);
+  </script>
+
+</body>
+</html>
